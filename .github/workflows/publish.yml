@@ -29,3 +29,6 @@ jobs:
       - run: npm publish --provenance --access public
         env:
           RELEASE_MODE: 'true'
+          # Jen pro uplne prvni vydani (balicek na npm jeste neexistuje, Trusted Publisher nejde nastavit).
+          # Po nastaveni Trusted Publisher secret NPM_TOKEN smazat; bez nej npm publikuje pres OIDC.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -1,0 +1,31 @@
+# Publishes n8n-nodes-topsms to npm via Trusted Publishing (OIDC) with a provenance statement; no npm token in the repo.
+# n8n requires community nodes to be published from GitHub Actions with provenance (since 1 May 2026).
+# One-time setup on npmjs.com (after the package exists): package n8n-nodes-topsms -> Settings -> Trusted publisher ->
+# GitHub Actions, repository topsms-ghb/n8n-nodes-topsms, workflow publish.yml.
+# Release: bump "version" in package.json + CHANGELOG.md, commit, then `git tag v0.1.1 && git push --tags`
+# (or run the workflow manually). The version from package.json is published.
+name: Publish to npm
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      # RELEASE_MODE lets the starter's prepublishOnly guard (n8n-node prerelease) allow a direct npm publish
+      - run: npm publish --provenance --access public
+        env:
+          RELEASE_MODE: 'true'

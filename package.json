@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-topsms",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "n8n community node for TopSMS (topsms.eu, topsms.cz): send and schedule SMS, bulk SMS, OTP verification codes, delivery status and credit balance.",
   "license": "MIT",
   "homepage": "https://topsms.eu/integrations",

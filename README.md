@@ -31,6 +31,7 @@ Requests are sent with the header `Authorization: Bearer <clientId>:<secret>`. W
 | Message | **Send** – one SMS. Optional: Sender ID, Send At (schedule up to 30 days ahead), Idempotency Key | `POST /api/sms/send` |
 | Message | **Send Bulk** – the same text to up to 500 recipients (over 50 recipients, or with *Always Queue*, the batch is queued and returns a `jobId`) | `POST /api/sms/send-bulk` |
 | Message | **Get Status** – delivery status (`queued`, `sent`, `delivered`, `failed`, `expired`) with timestamps, carrier and `errorCode` | `GET /api/sms/status/{id}` |
+| Message | **Get Many** – sent messages, newest first. Filters: Sent After / Before, Status, Recipient, Sender ID, Bulk Job ID; *Return All* pages through everything | `GET /api/sms/messages` |
 | Scheduled Job | **Get** – progress of a scheduled send or a queued batch | `GET /api/sms/jobs/{id}` |
 | Scheduled Job | **Cancel** – cancel a scheduled send or a batch that has not started; the price is refunded | `DELETE /api/sms/jobs/{id}` |
 | Verification | **Send Code** – generate a one-time code and send it by SMS (Brand, Code Length 4–8, Validity 60–1800 s, Language cs/en/de, Sender ID) | `POST /api/verify/send` |

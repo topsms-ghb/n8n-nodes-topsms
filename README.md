@@ -159,7 +159,7 @@ TOPSMS_BASE_URL=https://topsms.eu TOPSMS_TEST_CLIENT_ID=… TOPSMS_TEST_SECRET=�
 ## Resources
 
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
-- [TopSMS API documentation](https://topsms.eu/docs) · [OpenAPI spec](https://topsms.eu/openapi.yaml) · [Integrations](https://topsms.eu/integrations)
+- [TopSMS SMS API documentation](https://topsms.eu/docs) · [SMS API česky](https://www.topsms.cz/api-integrace/rest-api) · [OpenAPI spec](https://topsms.eu/openapi.yaml) · [Integrations](https://topsms.eu/integrations)
 - Support: [info@topsms.eu](mailto:info@topsms.eu)
 
 ## License
